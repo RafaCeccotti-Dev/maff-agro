@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-ink antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  image-rendering: auto;
+}
+
+::selection {
+  background: #c4a035;
+  color: #1a2e1f;
+}
