@@ -6,6 +6,9 @@
 *.pem
 npm-debug.log*
 .env*
+!.env.example
+_brief/
+_brief.zip
 .vercel
 tsconfig.tsbuildinfo
 next-env.d.ts

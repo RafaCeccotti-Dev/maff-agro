@@ -7,21 +7,24 @@ export function ServiceCard({ service }: { service: Service }) {
   return (
     <Link
       href={`/servicios/${service.slug}`}
-      className="group flex items-center gap-4 rounded-2xl border border-forest/10 bg-cream/40 p-4 transition hover:-translate-y-0.5 hover:border-gold/50 hover:bg-cream hover:shadow-md"
+      className="group relative block min-h-[240px] overflow-hidden sm:min-h-[300px]"
     >
       <Image
-        src={service.icon}
+        src={service.photo}
         alt=""
-        width={160}
-        height={160}
+        fill
+        quality={100}
         unoptimized
-        className="h-[88px] w-[88px] shrink-0 object-contain"
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        className="object-cover transition duration-700 group-hover:scale-105"
       />
-      <div>
-        <h3 className="font-display text-xl font-semibold tracking-wide text-forest group-hover:text-leaf">
+      <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/50 to-black/10" />
+      <div className="relative flex min-h-[240px] flex-col justify-end p-5 sm:min-h-[300px] sm:p-6">
+        <p className="font-display text-lg tracking-[0.22em] text-gold">{service.n}</p>
+        <h3 className="font-display mt-1 text-[1.65rem] leading-none tracking-wide text-cream sm:text-[28px]">
           {service.title}
         </h3>
-        <p className="mt-1 text-sm leading-snug text-ink/75">{service.short}</p>
+        <p className="mt-2 max-w-xs text-sm leading-snug text-cream/80">{service.short}</p>
       </div>
     </Link>
   );

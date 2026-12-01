@@ -24,36 +24,42 @@ export default function ServicePage({ params }: ServicePageProps) {
   if (!service) notFound();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-      <Link href="/servicios" className="text-sm font-medium text-leaf hover:text-forest">
-        ← Todos los servicios
-      </Link>
-      <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center">
+    <>
+      <div className="relative min-h-[42vh] overflow-hidden">
         <Image
-          src={service.icon}
+          src={service.photo}
           alt=""
-          width={160}
-          height={160}
+          fill
+          priority
+          quality={100}
           unoptimized
-          className="h-28 w-28 object-contain sm:h-32 sm:w-32"
+          sizes="100vw"
+          className="object-cover"
         />
-        <div>
-          <h1 className="font-display text-4xl font-semibold text-forest">{service.title}</h1>
-          <p className="mt-2 max-w-2xl text-ink/80">{service.intro}</p>
+        <div className="absolute inset-0 bg-gradient-to-r from-forest/90 via-forest/55 to-forest/20" />
+        <div className="relative mx-auto flex min-h-[42vh] max-w-6xl flex-col justify-end px-4 pb-10 pt-16 sm:px-6">
+          <Link href="/servicios" className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+            ← Todas las líneas
+          </Link>
+          <p className="mt-4 font-display text-xl tracking-[0.2em] text-gold">{service.n}</p>
+          <h1 className="font-display mt-1 text-4xl font-semibold text-cream sm:text-6xl">{service.title}</h1>
+          <p className="mt-3 max-w-2xl text-cream/85">{service.intro}</p>
         </div>
       </div>
 
-      <div className="mt-10 space-y-5">
-        {service.items.map((item) => (
-          <article key={item.title} className="rounded-2xl border border-forest/10 bg-white/70 p-6">
-            <h2 className="font-display text-2xl font-semibold text-forest">{item.title}</h2>
-            <p className="mt-2 text-ink/75">{item.text}</p>
-            <div className="mt-4">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+        <div className="divide-y divide-forest/10 border-y border-forest/10">
+          {service.items.map((item) => (
+            <article key={item.title} className="grid gap-4 py-8 sm:grid-cols-[1fr_auto] sm:items-end">
+              <div>
+                <h2 className="font-display text-2xl font-semibold text-forest sm:text-3xl">{item.title}</h2>
+                <p className="mt-2 max-w-2xl text-ink/75">{item.text}</p>
+              </div>
               <QuoteButton service={service.title} item={item.title} />
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

@@ -1,8 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { HeroSlider } from "@/components/hero-slider";
-import { QuoteButton } from "@/components/quote-button";
 import { ServiceCard } from "@/components/service-card";
 import { siteConfig } from "@/config/site";
 import { services } from "@/lib/services";
@@ -11,64 +9,70 @@ export default function HomePage() {
   return (
     <>
       <HeroSlider>
-        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-gold sm:text-sm">{siteConfig.tagline}</p>
-        <h1 className="font-display mt-3 max-w-3xl text-5xl font-semibold uppercase leading-[0.92] text-cream drop-shadow-sm sm:text-7xl">
-          {siteConfig.name}
+        <p className="text-[11px] font-semibold uppercase tracking-[0.36em] text-gold sm:text-xs">{siteConfig.tagline}</p>
+        <h1 className="font-display mt-4 max-w-3xl text-[2.75rem] font-semibold uppercase leading-[0.88] text-cream sm:text-7xl lg:text-8xl">
+          MAFF
+          <span className="mt-2 block text-[0.42em] font-semibold tracking-[0.22em] text-gold sm:tracking-[0.42em]">
+            Agro
+          </span>
         </h1>
-        <p className="mt-4 max-w-lg text-base font-medium leading-relaxed text-cream drop-shadow sm:text-lg">
-          {siteConfig.description}
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <QuoteButton>Pedí cotización</QuoteButton>
-          <Link href="/servicios" className="text-sm font-semibold text-cream underline-offset-4 hover:underline">
+        <p className="mt-5 max-w-md text-base leading-relaxed text-cream/90 sm:text-lg">{siteConfig.description}</p>
+        <div className="mt-8 flex flex-wrap items-center gap-5">
+          <Link
+            href="/contacto"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-7 py-2.5 text-sm font-semibold text-forest shadow-sm transition hover:bg-[#b8902c]"
+          >
+            Contactanos
+          </Link>
+          <Link
+            href="/servicios"
+            className="text-sm font-semibold text-cream underline-offset-4 hover:underline"
+          >
             Ver servicios
           </Link>
         </div>
       </HeroSlider>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="font-display text-3xl font-semibold text-forest sm:text-4xl">Nuestros servicios</h2>
-        <p className="mt-2 max-w-2xl text-ink/75">Seis líneas de trabajo para el establecimiento.</p>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold">Nuestras</p>
+            <h2 className="font-display mt-2 text-4xl font-semibold text-forest sm:text-5xl">Áreas de trabajo</h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-ink/70">
+            Insumos, grano, hacienda y energía para el establecimiento.
+          </p>
+        </div>
+        <div className="gold-rule mt-6" />
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
             <ServiceCard key={service.slug} service={service} />
           ))}
         </div>
       </section>
 
-      <section className="bg-white/60">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2">
-          <div className="relative min-h-[280px] overflow-hidden rounded-3xl sm:min-h-[380px]">
-            <Image
-              src="/about.jpg"
-              alt="Campo y hacienda"
-              fill
-              quality={90}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-          <div>
-            <h2 className="font-display text-3xl font-semibold text-forest sm:text-4xl">Quiénes somos</h2>
-            <p className="mt-4 leading-relaxed text-ink/80">
-              MAFF Agro acompaña al productor en insumos veterinarios, semillas, agroquímicos, granos, hacienda y
-              energía solar.
-            </p>
-            <Link
-              href="/quienes-somos"
-              className="mt-6 inline-block text-sm font-semibold text-forest underline-offset-4 hover:underline"
-            >
-              Conocenos
-            </Link>
-          </div>
+      <section className="border-t border-forest/10 bg-white/40">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold">Alianzas</p>
+          <h2 className="font-display mt-2 text-3xl font-semibold text-forest sm:text-4xl">Marcas</h2>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-ink/70">
+            Trabajamos con las líneas que pide cada establecimiento. Semilla, sanidad, protección y nutrición, de
+            acuerdo al lote y al momento del año.
+          </p>
         </div>
       </section>
 
-      <section className="bg-forest py-16 text-center text-cream">
-        <h2 className="font-display text-3xl font-semibold sm:text-4xl">Escribinos y vemos el trabajo</h2>
-        <p className="mx-auto mt-3 max-w-xl text-cream/80">WhatsApp para lo inmediato. El formulario si preferís dejar la consulta por escrito.</p>
-        <div className="mt-8">
-          <QuoteButton className="bg-gold text-forest hover:bg-[#b8902c]">Pedí cotización</QuoteButton>
+      <section className="bg-forest py-16 text-cream">
+        <div className="mx-auto max-w-3xl px-4 text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold">Contactanos</p>
+          <h2 className="font-display mt-3 text-4xl font-semibold sm:text-5xl">Dejanos tu consulta</h2>
+          <p className="mx-auto mt-4 max-w-xl text-cream/75">Completá el formulario y te respondemos por correo.</p>
+          <Link
+            href="/contacto"
+            className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-8 py-2.5 text-sm font-semibold text-forest hover:bg-[#b8902c]"
+          >
+            Contactanos
+          </Link>
         </div>
       </section>
     </>

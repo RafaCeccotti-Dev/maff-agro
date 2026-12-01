@@ -2,110 +2,105 @@
 
 import { useState } from "react";
 
-import { siteConfig } from "@/config/site";
-import { services } from "@/lib/services";
-import { quoteMessage, whatsappHref } from "@/lib/whatsapp";
+type Status = "idle" | "sending" | "success" | "error";
 
-export function ContactForm({ defaultService = "" }: { defaultService?: string }) {
-  const [sent, setSent] = useState(false);
+const underline =
+  "w-full appearance-none rounded-none border-0 border-b border-forest/30 bg-transparent px-0 py-2.5 text-[16px] text-forest outline-none transition placeholder:text-forest placeholder:opacity-90 focus:border-gold";
 
-  function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+export function ContactForm() {
+  const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState("");
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get("name") ?? "").trim();
-    const phone = String(data.get("phone") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const service = String(data.get("service") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
-    const body = [
-      quoteMessage(service || undefined),
-      name && `Nombre: ${name}`,
-      phone && `Teléfono: ${phone}`,
-      email && `Mail: ${email}`,
-      message && `Consulta: ${message}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setStatus("sending");
+    setError("");
 
-    const wa = whatsappHref(body);
-    if (wa) {
-      window.open(wa, "_blank", "noopener,noreferrer");
-      setSent(true);
-      return;
+    try {
+      const response = await fetch("/api/contacto", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(data.get("name") ?? "").trim(),
+          email: String(data.get("email") ?? "").trim(),
+          phone: String(data.get("phone") ?? "").trim(),
+          localidad: String(data.get("localidad") ?? "").trim(),
+          provincia: String(data.get("provincia") ?? "").trim(),
+          message: String(data.get("message") ?? "").trim(),
+          company: String(data.get("company") ?? "").trim(),
+        }),
+      });
+      const json = (await response.json()) as { error?: string };
+      if (!response.ok) throw new Error(json.error || "No se pudo enviar.");
+      setStatus("success");
+      form.reset();
+    } catch (err) {
+      setStatus("error");
+      setError(err instanceof Error ? err.message : "No se pudo enviar.");
     }
-
-    if (siteConfig.contactEmail) {
-      const mailto = `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent("Consulta MAFF Agro")}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailto;
-      setSent(true);
-      return;
-    }
-
-    setSent(true);
   }
 
-  if (sent) {
+  if (status === "success") {
     return (
-      <p className="rounded-2xl border border-leaf/30 bg-white p-6 text-forest">
-        Gracias. Recibimos tu consulta.
-      </p>
+      <div className="py-8 text-forest">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">Consulta enviada</p>
+        <p className="font-display mt-2 text-3xl">Gracias. Te respondemos a la brevedad.</p>
+      </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-forest/10 bg-white p-6 shadow-sm">
-      <label className="block text-sm font-medium text-forest">
-        Nombre
-        <input
-          name="name"
-          required
-          className="mt-1 w-full rounded-xl border border-forest/15 bg-cream px-3 py-2 text-ink outline-none focus:border-gold"
-        />
+    <form onSubmit={onSubmit} className="max-w-xl pb-20 sm:pb-0">
+      <label className="sr-only" htmlFor="company">
+        Empresa
+        <input id="company" name="company" tabIndex={-1} autoComplete="off" className="hidden" />
       </label>
-      <label className="block text-sm font-medium text-forest">
-        Teléfono
-        <input
-          name="phone"
-          className="mt-1 w-full rounded-xl border border-forest/15 bg-cream px-3 py-2 text-ink outline-none focus:border-gold"
-        />
+
+      <label className="block">
+        <span className="sr-only">Nombre Completo</span>
+        <input name="name" required className={underline} placeholder="Nombre Completo" autoComplete="name" />
       </label>
-      <label className="block text-sm font-medium text-forest">
-        Mail
-        <input
-          type="email"
-          name="email"
-          className="mt-1 w-full rounded-xl border border-forest/15 bg-cream px-3 py-2 text-ink outline-none focus:border-gold"
-        />
+
+      <div className="mt-6 grid gap-6 sm:grid-cols-2">
+        <label className="block">
+          <span className="sr-only">E-mail</span>
+          <input type="email" name="email" required className={underline} placeholder="E-mail" autoComplete="email" />
+        </label>
+        <label className="block">
+          <span className="sr-only">Teléfono</span>
+          <input name="phone" required className={underline} placeholder="Teléfono" inputMode="tel" autoComplete="tel" />
+        </label>
+      </div>
+
+      <div className="mt-6 grid gap-6 sm:grid-cols-2">
+        <label className="block">
+          <span className="sr-only">Localidad</span>
+          <input name="localidad" required className={underline} placeholder="Localidad" autoComplete="address-level2" />
+        </label>
+        <label className="block">
+          <span className="sr-only">Provincia</span>
+          <input name="provincia" required className={underline} placeholder="Provincia" autoComplete="address-level1" />
+        </label>
+      </div>
+
+      <label className="mt-6 block">
+        <span className="sr-only">Mensaje</span>
+        <textarea name="message" rows={3} className={`${underline} resize-y`} placeholder="Mensaje" />
       </label>
-      <label className="block text-sm font-medium text-forest">
-        Servicio
-        <select
-          name="service"
-          defaultValue={defaultService}
-          className="mt-1 w-full rounded-xl border border-forest/15 bg-cream px-3 py-2 text-ink outline-none focus:border-gold"
+
+      {error ? <p className="mt-4 text-sm font-medium text-red-800">{error}</p> : null}
+
+      <div className="mt-8 flex justify-end">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="rounded-full bg-gold px-10 py-2.5 text-base font-semibold text-white shadow-sm transition hover:bg-[#b8902c] disabled:opacity-60"
         >
-          <option value="">Consulta general</option>
-          {services.map((service) => (
-            <option key={service.slug} value={service.title}>
-              {service.title}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="block text-sm font-medium text-forest">
-        Mensaje
-        <textarea
-          name="message"
-          rows={4}
-          className="mt-1 w-full rounded-xl border border-forest/15 bg-cream px-3 py-2 text-ink outline-none focus:border-gold"
-        />
-      </label>
-      <button
-        type="submit"
-        className="w-full rounded-full bg-forest px-5 py-3 text-sm font-semibold text-cream transition hover:bg-leaf"
-      >
-        Enviar consulta
-      </button>
+          {status === "sending" ? "Enviando…" : "Enviar"}
+        </button>
+      </div>
     </form>
   );
 }

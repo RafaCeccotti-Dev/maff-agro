@@ -29,7 +29,7 @@ export function HeroSlider({ children }: { children: React.ReactNode }) {
 
   return (
     <section
-      className="relative min-h-[72vh] overflow-hidden md:min-h-[88vh]"
+      className="relative min-h-[70svh] overflow-hidden md:min-h-[88vh]"
       onMouseEnter={() => {
         paused.current = true;
       }}
@@ -63,7 +63,8 @@ export function HeroSlider({ children }: { children: React.ReactNode }) {
             alt={slide.alt}
             fill
             priority={i === 0}
-            quality={92}
+            quality={100}
+            unoptimized
             sizes="100vw"
             className={`object-cover transition-transform duration-[7000ms] ease-out ${
               i === index ? "scale-105" : "scale-100"
@@ -75,7 +76,7 @@ export function HeroSlider({ children }: { children: React.ReactNode }) {
       <div className="absolute inset-0 bg-gradient-to-r from-forest/70 via-forest/25 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-forest/75 via-transparent to-black/20" />
 
-      <div className="relative z-10 mx-auto flex min-h-[72vh] max-w-6xl flex-col justify-end px-4 pb-20 pt-28 md:min-h-[88vh] md:pb-24">
+      <div className="relative z-10 mx-auto flex min-h-[70svh] max-w-6xl flex-col justify-end px-4 pb-20 pt-24 sm:px-6 md:min-h-[88vh] md:px-16 md:pb-24">
         {children}
       </div>
 
@@ -83,7 +84,7 @@ export function HeroSlider({ children }: { children: React.ReactNode }) {
         type="button"
         aria-label="Foto anterior"
         onClick={() => go(index - 1)}
-        className="absolute left-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-cream/15 text-cream backdrop-blur-sm transition hover:bg-cream/30 md:flex"
+        className="absolute left-4 top-[42%] z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/25 text-cream backdrop-blur-sm transition hover:bg-black/40 xl:flex"
       >
         <Chevron dir="left" />
       </button>
@@ -91,7 +92,7 @@ export function HeroSlider({ children }: { children: React.ReactNode }) {
         type="button"
         aria-label="Foto siguiente"
         onClick={() => go(index + 1)}
-        className="absolute right-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-cream/15 text-cream backdrop-blur-sm transition hover:bg-cream/30 md:flex"
+        className="absolute right-4 top-[42%] z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/25 text-cream backdrop-blur-sm transition hover:bg-black/40 xl:flex"
       >
         <Chevron dir="right" />
       </button>

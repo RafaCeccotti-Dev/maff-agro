@@ -1,26 +1,18 @@
 import type { Metadata } from "next";
 
 import { ContactForm } from "@/components/contact-form";
-import { QuoteButton } from "@/components/quote-button";
-import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = { title: "Contacto" };
 
-export default function ContactoPage({
-  searchParams,
-}: {
-  searchParams: { servicio?: string };
-}) {
+export default function ContactoPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
-      <h1 className="font-display text-4xl font-semibold text-forest sm:text-5xl">Contacto</h1>
-      <p className="mt-3 text-ink/75">WhatsApp para lo inmediato. El formulario si preferís dejar la consulta por escrito.</p>
-      {siteConfig.locationLabel ? <p className="mt-2 text-sm text-forest/80">{siteConfig.locationLabel}</p> : null}
-      <div className="mt-6">
-        <QuoteButton>WhatsApp</QuoteButton>
-      </div>
-      <div className="mt-10">
-        <ContactForm defaultService={searchParams.servicio} />
+    <div className="mx-auto flex min-h-[calc(100svh-84px)] w-full max-w-2xl flex-col px-5 py-14 sm:px-6 sm:py-20 lg:py-24">
+      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-forest">Contactanos</p>
+      <h1 className="font-display mt-3 text-[2.35rem] font-semibold leading-none text-forest sm:text-5xl lg:text-[56px]">
+        Formulario de Contacto
+      </h1>
+      <div className="mt-12">
+        <ContactForm />
       </div>
     </div>
   );

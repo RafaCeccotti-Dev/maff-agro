@@ -5,16 +5,20 @@ export type ServiceItem = {
 
 export type Service = {
   slug: string;
+  n: string;
   title: string;
   short: string;
   intro: string;
   icon: string;
+  photo: string;
   items: ServiceItem[];
 };
 
 export const services: Service[] = [
   {
     slug: "insumos-veterinarios",
+    n: "01",
+    photo: "/slides/ganaderia.jpg",
     title: "Insumos veterinarios",
     short: "Sanidad y nutrición para el rodeo.",
     intro: "Vacunas, antiparasitarios y nutrición animal, con asesoramiento en el establecimiento.",
@@ -40,6 +44,8 @@ export const services: Service[] = [
   },
   {
     slug: "semillas",
+    n: "02",
+    photo: "/slides/cosecha.jpg",
     title: "Semillas",
     short: "Soja, maíz, trigo y coberturas.",
     intro: "Semilla para el planteo agrícola, con asesoramiento de implantación según zona y fecha.",
@@ -65,6 +71,8 @@ export const services: Service[] = [
   },
   {
     slug: "agroquimicos",
+    n: "03",
+    photo: "/slides/campo.jpg",
     title: "Agroquímicos",
     short: "Protección de cultivos y fertilización.",
     intro: "Herbicidas, insecticidas, fungicidas y fertilizantes, con recomendación técnica de lote.",
@@ -90,6 +98,8 @@ export const services: Service[] = [
   },
   {
     slug: "comercializacion-de-granos",
+    n: "04",
+    photo: "/slides/silos.jpg",
     title: "Comercialización de granos",
     short: "Compra, venta y logística.",
     intro: "Compra y venta de grano, con acopio y logística cuando el negocio lo requiere.",
@@ -111,6 +121,8 @@ export const services: Service[] = [
   },
   {
     slug: "ganaderia",
+    n: "05",
+    photo: "/slides/ganaderia.jpg",
     title: "Ganadería",
     short: "Hacienda, reposición y el planteo del campo.",
     intro: "Hacienda y reposición, con mirada de campo sobre recría, terminación y carga.",
@@ -132,6 +144,8 @@ export const services: Service[] = [
   },
   {
     slug: "energias-renovables",
+    n: "06",
+    photo: "/hero.jpg",
     title: "Energías renovables",
     short: "Energía solar para el establecimiento.",
     intro: "Paneles, bombeo y sistemas solares dimensionados al consumo del campo.",

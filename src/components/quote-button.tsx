@@ -25,7 +25,7 @@ export function QuoteButton({
       target={wa ? "_blank" : undefined}
       rel={wa ? "noopener noreferrer" : undefined}
       className={cn(
-        "inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-[#b8902c]",
+        "inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-7 py-2.5 text-sm font-semibold text-forest shadow-sm transition hover:bg-[#b8902c]",
         className,
       )}
       {...props}
