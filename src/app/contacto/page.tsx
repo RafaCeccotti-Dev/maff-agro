@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { ContactForm } from "@/components/contact-form";
 
@@ -12,7 +13,9 @@ export default function ContactoPage() {
         Formulario de Contacto
       </h1>
       <div className="mt-12">
-        <ContactForm />
+        <Suspense>
+          <ContactForm />
+        </Suspense>
       </div>
     </div>
   );
