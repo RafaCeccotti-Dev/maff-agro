@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { siteConfig } from "@/config/site";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -19,26 +20,63 @@ export function ContactForm() {
     setError("");
 
     try {
-      const response = await fetch("/api/contacto", {
+      const name = String(data.get("name") ?? "").trim();
+      const email = String(data.get("email") ?? "").trim();
+      const phone = String(data.get("phone") ?? "").trim();
+      const localidad = String(data.get("localidad") ?? "").trim();
+      const provincia = String(data.get("provincia") ?? "").trim();
+      const message = String(data.get("message") ?? "").trim();
+      const company = String(data.get("company") ?? "").trim();
+
+      if (company) {
+        setStatus("success");
+        form.reset();
+        return;
+      }
+
+      const inbox = siteConfig.contactEmail.trim();
+      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(inbox)}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          name: String(data.get("name") ?? "").trim(),
-          email: String(data.get("email") ?? "").trim(),
-          phone: String(data.get("phone") ?? "").trim(),
-          localidad: String(data.get("localidad") ?? "").trim(),
-          provincia: String(data.get("provincia") ?? "").trim(),
-          message: String(data.get("message") ?? "").trim(),
-          company: String(data.get("company") ?? "").trim(),
+          name,
+          email,
+          telefono: phone,
+          localidad,
+          provincia,
+          mensaje: message || "—",
+          _subject: `MAFF Agro — consulta de ${name}`,
+          _template: "table",
+          _captcha: "false",
+          _replyto: email,
         }),
+        signal: AbortSignal.timeout(20000),
       });
-      const json = (await response.json()) as { error?: string };
-      if (!response.ok) throw new Error(json.error || "No se pudo enviar.");
+
+      const json = (await response.json().catch(() => ({}))) as {
+        error?: string;
+        message?: string;
+        success?: string | boolean;
+      };
+      const text = `${json.error ?? ""} ${json.message ?? ""}`;
+      if (/activate|confirm/i.test(text) || /activate|confirm/i.test(JSON.stringify(json))) {
+        throw new Error(
+          "Hay que confirmar el correo de MAFF. Que Mauri revise Gmail (y spam) de maffagro1@gmail.com y toque el link de FormSubmit.",
+        );
+      }
+      if (!response.ok || json.success === false || json.success === "false") {
+        throw new Error(json.message || json.error || "No se pudo enviar. Probá de nuevo en un momento.");
+      }
       setStatus("success");
       form.reset();
     } catch (err) {
       setStatus("error");
-      setError(err instanceof Error ? err.message : "No se pudo enviar.");
+      const name = err instanceof Error ? err.name : "";
+      if (name === "TimeoutError" || name === "AbortError") {
+        setError("El envío tardó demasiado. Probá de nuevo en un momento.");
+      } else {
+        setError(err instanceof Error ? err.message : "No se pudo enviar.");
+      }
     }
   }
 
