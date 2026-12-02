@@ -1,22 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 
 import { siteConfig } from "@/config/site";
+
+type Status = "idle" | "sending" | "success";
 
 const underline =
   "w-full appearance-none rounded-none border-0 border-b border-forest/30 bg-transparent px-0 py-2.5 text-[16px] text-forest outline-none transition placeholder:text-forest placeholder:opacity-90 focus:border-gold";
 
 export function ContactForm() {
-  const params = useSearchParams();
-  const [nextUrl, setNextUrl] = useState("https://maff-agro.vercel.app/contacto?enviado=1");
+  const [status, setStatus] = useState<Status>("idle");
 
-  useEffect(() => {
-    setNextUrl(`${window.location.origin}/contacto?enviado=1`);
-  }, []);
+  function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    if (String(data.get("_honey") ?? "").trim()) {
+      setStatus("success");
+      return;
+    }
 
-  if (params.get("enviado") === "1") {
+    const inbox = siteConfig.contactEmail.trim();
+    const body = new URLSearchParams();
+    data.forEach((value, key) => body.append(key, String(value)));
+
+    setStatus("sending");
+    fetch(`https://formsubmit.co/${encodeURIComponent(inbox)}`, {
+      method: "POST",
+      body,
+      mode: "no-cors",
+      keepalive: true,
+    }).catch(() => {});
+    setStatus("success");
+    form.reset();
+  }
+
+  if (status === "success") {
     return (
       <div className="py-8 text-forest">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">Consulta enviada</p>
@@ -25,11 +45,8 @@ export function ContactForm() {
     );
   }
 
-  const inbox = siteConfig.contactEmail.trim();
-
   return (
-    <form action={`https://formsubmit.co/${encodeURIComponent(inbox)}`} method="POST" className="max-w-xl pb-20 sm:pb-0">
-      <input type="hidden" name="_next" value={nextUrl} />
+    <form onSubmit={onSubmit} className="max-w-xl pb-8">
       <input type="hidden" name="_subject" value="MAFF Agro — consulta web" />
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="_captcha" value="false" />
@@ -70,9 +87,10 @@ export function ContactForm() {
       <div className="mt-8 flex justify-end">
         <button
           type="submit"
-          className="rounded-full bg-gold px-10 py-2.5 text-base font-semibold text-white shadow-sm transition hover:bg-[#b8902c]"
+          disabled={status === "sending"}
+          className="rounded-full bg-gold px-10 py-2.5 text-base font-semibold text-white shadow-sm transition hover:bg-[#b8902c] disabled:opacity-60"
         >
-          Enviar
+          {status === "sending" ? "Enviando…" : "Enviar"}
         </button>
       </div>
     </form>
